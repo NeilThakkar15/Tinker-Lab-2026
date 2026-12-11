@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment 1 - HTML Basics</title>
+</head>
+<body>
+  <header>
+    <h1>Introduction to HTML5</h1>
+    <p><strong>Tinker Lab Practical 1</strong> — Demonstrating <em>text formatting</em>, <mark>lists</mark>, and <ins>tables</ins>.</p>
+    <hr />
+  </header>
+
+  <main>
+    <section>
+      <h2>Text Formatting Examples</h2>
+      <p>
+        Standard text can include <b>bold</b>, <i>italic</i>, <u>underlined</u>,
+        <small>small print</small>, <del>deleted text</del>, and <code>inline_code()</code>.
+      </p>
+      <p>
+        Chemical &amp; math notation: Water formula is H<sub>2</sub>O and quadratic power is x<sup>2</sup> + y<sup>2</sup> = r<sup>2</sup>.
+      </p>
+      <blockquote>
+        "Clean semantic markup makes web pages accessible, structured, and easy to maintain."
+      </blockquote>
+    </section>
+
+    <section>
+      <h2>Lists Demonstration</h2>
+      <h3>Unordered List — Lab Tools</h3>
+      <ul>
+        <li>Visual Studio Code</li>
+        <li>Web Browser (Chrome / Edge)</li>
+        <li>Autodesk Tinkercad</li>
+      </ul>
+
+      <h3>Ordered &amp; Nested List — Workflow</h3>
+      <ol>
+        <li>Write HTML structure in <code>index.html</code></li>
+        <li>Verify tags and nesting:
+          <ol type="a">
+            <li>Check opening and closing tags</li>
+            <li>Validate lists and table rows</li>
+          </ol>
+        </li>
+        <li>Open in browser and inspect rendered output</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Structured Data Table</h2>
+      <table border="1" cellpadding="8" cellspacing="0">
+        <caption>Tinker Lab Module Overview</caption>
+        <thead>
+          <tr>
+            <th>Module No.</th>
+            <th>Topic</th>
+            <th>Primary Deliverable</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>01</td>
+            <td>HTML5 Text, Lists &amp; Tables</td>
+            <td><code>index.html</code></td>
+            <td>Completed</td>
+          </tr>
+          <tr>
+            <td>02</td>
+            <td>Links, Media &amp; Navigation</td>
+            <td>Educational Page</td>
+            <td>In Progress</td>
+          </tr>
+          <tr>
+            <td>03</td>
+            <td>Forms &amp; Semantic Layout</td>
+            <td>Registration Form</td>
+            <td>Planned</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p><small>Tinker Lab Repository — Experiment 01</small></p>
+  </footer>
+</body>
+</html>
