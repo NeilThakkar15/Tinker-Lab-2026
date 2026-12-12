@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIT Nagpur — Web Programming Basics (Flexbox)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      line-height: 1.55;
+    }
+
+    .top-bar {
+      background-color: #0f294a;
+      color: #ffffff;
+      text-align: center;
+      padding: 6px 14px;
+      font-size: 11px;
+    }
+
+    /* Flexbox Header */
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 12px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      display: block;
+      font-size: 19px;
+      font-weight: 700;
+      color: #b91c1c;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 12px;
+      color: #4b5563;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1f2937;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #b91c1c;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 24px auto 34px;
+      padding: 0 20px;
+    }
+
+    .banner {
+      background-color: #0f294a;
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .banner h1 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .banner p {
+      font-size: 14px;
+      color: #e5e7eb;
+    }
+
+    .section-title {
+      font-size: 18px;
+      color: #111827;
+      margin-bottom: 14px;
+    }
+
+    /* Flexbox Row */
+    .flexbox-row {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .flex-box {
+      flex: 1 1 280px;
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      border-top: 4px solid #1d4ed8;
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .flex-box.css-box {
+      border-top-color: #dc2626;
+    }
+
+    .flex-box.req-box {
+      border-top-color: #0f294a;
+    }
+
+    .flex-box h2 {
+      font-size: 16px;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .flex-box p {
+      font-size: 13.5px;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+
+    .flex-box ul {
+      padding-left: 18px;
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    .flex-box li {
+      margin-bottom: 4px;
+    }
+
+    footer {
+      background-color: #0f294a;
+      color: #e5e7eb;
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 12px;
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 20px;
+      }
+
+      .banner h1 {
+        font-size: 20px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .flexbox-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    SYMBIOSIS INSTITUTE OF TECHNOLOGY, NAGPUR &mdash; B.TECH SEMESTER I &mdash; WEB DEVELOPMENT LAB
+  </div>
+
+  <header>
+    <a href="#top" class="brand">
+      <img src="sit-nagpur-logo.png" alt="SIT Nagpur Logo" />
+      <span>
+        <span class="brand-title">SIT NAGPUR</span>
+        <span class="brand-sub">Symbiosis Institute of Technology, Nagpur</span>
+      </span>
+    </a>
+
+    <nav aria-label="Primary Navigation">
+      <a href="#top">Home</a>
+      <a href="#basics">HTML &amp; CSS</a>
+      <a href="#basics">Web Basics</a>
+      <a href="#footer">Footer</a>
+    </nav>
+  </header>
+
+  <main class="container" id="top">
+    <section class="banner">
+      <h1>Introduction to Web Programming</h1>
+      <p>Semester 1 Student Notes — HTML, CSS, and Essential Setup Using CSS Flexbox</p>
+    </section>
+
+    <section id="basics">
+      <h2 class="section-title">Basic Web Programming Notes (Flexbox Cards)</h2>
+      <div class="flexbox-row">
+        <div class="flex-box">
+          <h2>What is HTML?</h2>
+          <p>
+            HTML (HyperText Markup Language) creates the basic structure and content of a webpage using tags.
+          </p>
+          <ul>
+            <li>Headings (&lt;h1&gt;–&lt;h6&gt;) and paragraphs (&lt;p&gt;)</li>
+            <li>Links (&lt;a&gt;), lists, and images (&lt;img&gt;)</li>
+            <li>Forms and semantic tags for clear structure</li>
+          </ul>
+        </div>
+
+        <div class="flex-box css-box">
+          <h2>What is CSS?</h2>
+          <p>
+            CSS (Cascading Style Sheets) controls how a webpage looks, including layout, colors, and spacing.
+          </p>
+          <ul>
+            <li>Colors, fonts, margins, padding, and borders</li>
+            <li>CSS Flexbox for arranging items in rows or columns</li>
+            <li>Media queries to adapt layouts for smaller screens</li>
+          </ul>
+        </div>
+
+        <div class="flex-box req-box">
+          <h2>What is Required in Web Programming?</h2>
+          <p>
+            To practice basic web development in lab sessions, you need a few simple tools and habits:
+          </p>
+          <ul>
+            <li>A code editor (such as VS Code)</li>
+            <li>A web browser to preview and test pages</li>
+            <li>Basic HTML and CSS knowledge</li>
+            <li>Neat file and folder names (like index.html)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    Symbiosis Institute of Technology (SIT), Wathoda Campus, Nagpur &mdash; B.Tech CSE Semester 1 Lab
+  </footer>
+
+</body>
+</html>
