@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration Form — SIT Nagpur</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+
+    .top-bar {
+      background-color: #0f294a;
+      color: #ffffff;
+      text-align: center;
+      padding: 6px 14px;
+      font-size: 11px;
+      letter-spacing: 0.3px;
+    }
+
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 12px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+      color: #b91c1c;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 12px;
+      color: #4b5563;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1f2937;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #b91c1c;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 28px auto 36px;
+      padding: 0 18px;
+    }
+
+    article {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 26px 30px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .form-header h1 {
+      font-size: 22px;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .form-header p {
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    fieldset {
+      border: none;
+      margin-bottom: 20px;
+    }
+
+    legend {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f294a;
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 18px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      article {
+        padding: 18px;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    .req {
+      color: #b91c1c;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: #111827;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid #2563eb;
+      border-color: #2563eb;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .inline-options {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+    }
+
+    .inline-options label,
+    .checkbox-grid label,
+    .declaration label {
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 14px;
+      padding-top: 4px;
+    }
+
+    @media (max-width: 640px) {
+      .checkbox-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .declaration {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 13px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    button {
+      padding: 9px 20px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      background-color: #b91c1c;
+      color: #ffffff;
+    }
+
+    .btn-submit:hover {
+      background-color: #991b1b;
+    }
+
+    .btn-reset {
+      background-color: #64748b;
+      color: #ffffff;
+    }
+
+    .btn-reset:hover {
+      background-color: #475569;
+    }
+
+    footer {
+      background-color: #0f294a;
+      color: #e5e7eb;
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    SYMBIOSIS INSTITUTE OF TECHNOLOGY, NAGPUR &mdash; B.TECH SEMESTER I &mdash; WEB DEVELOPMENT LAB &mdash; EXPERIMENT 4: FORMS &amp; VALIDATION
+  </div>
+
+  <header>
+    <a href="#top" class="brand">
+      <img src="sit-nagpur-logo.png" alt="SIT Nagpur Logo" />
+      <span>
+        <span class="brand-title">SIT NAGPUR</span>
+        <span class="brand-sub">Symbiosis Institute of Technology, Nagpur | Constituent of Symbiosis International (Deemed University)</span>
+      </span>
+    </a>
+
+    <nav aria-label="Primary Navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#registration-form">Registration</a></li>
+        <li><a href="index.html#honours">Honours Tracks</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <article id="registration-form">
+      <div class="form-header">
+        <h1>Student Registration Form &mdash; SIT Nagpur (B.Tech CSE)</h1>
+        <p>First Semester Admission &amp; Enrollment Portal &mdash; Wathoda Campus, Nagpur</p>
+      </div>
+
+      <form action="#" method="post">
+        <fieldset>
+          <legend>1. Personal Details</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="full-name">Full Name <span class="req">*</span></label>
+              <input type="text" id="full-name" name="full_name" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="field">
+              <label for="prn">PRN / Student ID <span class="req">*</span></label>
+              <input type="text" id="prn" name="prn" placeholder="e.g., 24020421008" required />
+            </div>
+
+            <div class="field">
+              <label for="dob">Date of Birth <span class="req">*</span></label>
+              <input type="date" id="dob" name="dob" required />
+            </div>
+
+            <div class="field">
+              <label>Gender <span class="req">*</span></label>
+              <div class="inline-options">
+                <label><input type="radio" name="gender" value="Male" required /> Male</label>
+                <label><input type="radio" name="gender" value="Female" /> Female</label>
+                <label><input type="radio" name="gender" value="Other" /> Other</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address <span class="req">*</span></label>
+              <input type="email" id="email" name="email" placeholder="student@sitnagpur.edu.in" required />
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" required />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Academic &amp; Programme Details</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="programme">Programme <span class="req">*</span></label>
+              <select id="programme" name="programme" required>
+                <option value="B.Tech CSE" selected>B.Tech Computer Science &amp; Engineering (CSE)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="honours">Honours Track / Specialization <span class="req">*</span></label>
+              <select id="honours" name="honours_track" required>
+                <option value="AI & ML">Artificial Intelligence &amp; Machine Learning</option>
+                <option value="Cyber Security">Cyber Security</option>
+                <option value="AIoT">AIoT (Artificial Intelligence of Things)</option>
+                <option value="Data Science">Data Science &amp; Analytics</option>
+                <option value="Cloud Computing">Cloud Computing</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="semester">Current Semester <span class="req">*</span></label>
+              <select id="semester" name="semester" required>
+                <option value="Semester 1" selected>Semester 1 (Freshman)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="category">Admission Category <span class="req">*</span></label>
+              <select id="category" name="admission_category" required>
+                <option value="">Select admission pathway</option>
+                <option value="SITEEE">SITEEE</option>
+                <option value="JEE Main">JEE Main</option>
+                <option value="MHT-CET">MHT-CET</option>
+                <option value="Merit">Institute Merit</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Address &amp; Additional Information</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="address">Permanent Address</label>
+              <textarea id="address" name="address" placeholder="Enter your complete residential address with PIN code"></textarea>
+            </div>
+
+            <div class="field">
+              <label>Areas of Technical Interest</label>
+              <div class="checkbox-grid">
+                <label><input type="checkbox" name="interests" value="ML" /> Machine Learning</label>
+                <label><input type="checkbox" name="interests" value="Web Dev" /> Web Development</label>
+                <label><input type="checkbox" name="interests" value="Cyber Security" /> Cyber Security</label>
+                <label><input type="checkbox" name="interests" value="IoT" /> IoT &amp; Embedded Systems</label>
+                <label><input type="checkbox" name="interests" value="CP" /> Competitive Programming</label>
+                <label><input type="checkbox" name="interests" value="Cloud" /> Cloud Architecture</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="declaration">
+            <label>
+              <input type="checkbox" name="declaration" required />
+              I hereby declare that all the information provided above is true and accurate to the best of my knowledge.
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn-submit">Submit Registration</button>
+            <button type="reset" class="btn-reset">Reset Form</button>
+          </div>
+        </fieldset>
+      </form>
+    </article>
+  </main>
+
+  <footer>
+    Symbiosis Institute of Technology (SIT), Wathoda Campus, Nagpur &mdash; Web Technology Lab Assignment &mdash; Semantic HTML5 &amp; CSS3
+  </footer>
+
+</body>
+</html>
