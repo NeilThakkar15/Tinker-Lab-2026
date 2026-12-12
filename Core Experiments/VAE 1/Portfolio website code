@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neil Thakkar — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset & Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f4f6f9;
+      color: #111827;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      background-color: #0b1324;
+      color: #ffffff;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-icon {
+      color: #ffffff;
+      font-family: monospace;
+      font-size: 1.35rem;
+    }
+
+    .logo-blue {
+      color: #3b82f6;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #3b82f6;
+    }
+
+    /* Main Layout Wrapper */
+    .main-container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 4rem;
+      flex: 1;
+    }
+
+    /* Hero Section Card */
+    .hero-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 3rem 3.5rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      margin-bottom: 3rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #e0ebff;
+      color: #2563eb;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 9999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title {
+      font-size: 2.75rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: #475569;
+      max-width: 650px;
+      margin-bottom: 2rem;
+      line-height: 1.65;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-size: 0.925rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: #1d63dc;
+      color: #ffffff;
+      border: 1px solid #1d63dc;
+    }
+
+    .btn-primary:hover {
+      background-color: #1752b8;
+      border-color: #1752b8;
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background-color: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    /* Featured Projects Section */
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.925rem;
+      color: #64748b;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Project Card Preview Banners */
+    .project-preview {
+      height: 175px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Mockup 1: ATM Simulator */
+    .preview-atm {
+      background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+    }
+
+    .mockup-atm-window {
+      background: #ffffff;
+      width: 82%;
+      height: 88%;
+      border-radius: 8px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mockup-atm-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+
+    .atm-screen {
+      background: #334155;
+      color: #38bdf8;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 4px;
+    }
+
+    .atm-bank-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .atm-body {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .atm-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      width: 45%;
+    }
+
+    .atm-key {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 2px;
+      font-size: 0.55rem;
+      text-align: center;
+      padding: 2px 0;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .atm-info {
+      width: 55%;
+      font-size: 0.55rem;
+      color: #64748b;
+    }
+
+    .atm-btn-mock {
+      background: #1d63dc;
+      color: white;
+      text-align: center;
+      border-radius: 3px;
+      padding: 3px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* Mockup 2: Battleship 2D */
+    .preview-battleship {
+      background: linear-gradient(135deg, #1e3a5f 0%, #3b6998 100%);
+    }
+
+    .mockup-grid-window {
+      background: #e0f2fe;
+      width: 85%;
+      height: 88%;
+      border-radius: 6px;
+      padding: 8px;
+      display: flex;
+      gap: 8px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .battle-board {
+      flex: 1.3;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
+      background: #bae6fd;
+      padding: 3px;
+      border: 1px solid #7dd3fc;
+    }
+
+    .battle-cell {
+      background: #f0f9ff;
+      border-radius: 1px;
+    }
+
+    .battle-cell.ship {
+      background: #475569;
+    }
+
+    .battle-cell.hit {
+      background: #ef4444;
+    }
+
+    .battle-sidebar {
+      flex: 0.7;
+      background: #ffffff;
+      border-radius: 4px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.55rem;
+      color: #0f172a;
+    }
+
+    /* Mockup 3: AcuDose Clinical System */
+    .preview-acudose {
+      background: #0f172a;
+      padding: 0;
+    }
+
+    .mockup-dashboard {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      background: #f8fafc;
+    }
+
+    .dash-sidebar {
+      width: 24%;
+      background: #1e293b;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dash-nav-item {
+      height: 6px;
+      background: #475569;
+      border-radius: 3px;
+      width: 80%;
+    }
+
+    .dash-nav-item.active {
+      background: #3b82f6;
+      width: 95%;
+    }
+
+    .dash-main {
+      flex: 1;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dash-header {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .dash-cards {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .dash-panel {
+      flex: 1;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dash-line {
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: 2px;
+      margin-bottom: 4px;
+    }
+
+    .dash-btn {
+      background: #2563eb;
+      height: 12px;
+      width: 50%;
+      border-radius: 2px;
+      align-self: flex-end;
+    }
+
+    /* Project Card Content */
+    .project-content {
+      padding: 1.35rem 1.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+
+    .project-tech {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #64748b;
+      margin-bottom: 0.85rem;
+    }
+
+    .project-desc {
+      font-size: 0.875rem;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .project-link {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #1d63dc;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      transition: color 0.2s ease;
+    }
+
+    .project-link:hover {
+      color: #1e40af;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #0b1324;
+      color: #94a3b8;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.825rem;
+    }
+
+    .footer-text {
+      margin-bottom: 0.75rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+
+    .social-links a {
+      color: #94a3b8;
+      transition: color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .social-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 900px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-card {
+        padding: 2.25rem;
+      }
+
+      .hero-title {
+        font-size: 2.25rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        padding: 1.75rem;
+      }
+
+      .hero-title {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">&lt;/&gt;</span>
+        <span>Neil<span class="logo-blue">Thakkar</span></span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+
+    <!-- Clean Hero Card (No Profile Photo) -->
+    <section class="hero-card">
+      <span class="badge">Welcome to My Portfolio</span>
+      <h1 class="hero-title">Hello, I'm Neil Thakkar</h1>
+      <p class="hero-subtitle">
+        B.Tech Computer Science &amp; Engineering Student at Symbiosis Institute of Technology (SIT), Nagpur. Passionate about building responsive web applications, interactive software, and solving real-world computing problems.
+      </p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">
+          View My Projects <span>&rarr;</span>
+        </a>
+        <a href="#" class="btn btn-secondary">
+          Download Resume
+        </a>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects">
+      <div class="section-header">
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-subtitle">Selected Semester Work &amp; Academic Projects</p>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Project 1: ATM Simulator -->
+        <article class="project-card">
+          <div class="project-preview preview-atm">
+            <div class="mockup-atm-window">
+              <div class="mockup-atm-header">
+                <div class="atm-screen">$52.00</div>
+                <div class="atm-bank-title">BANK</div>
+              </div>
+              <div class="atm-body">
+                <div class="atm-keypad">
+                  <div class="atm-key">1</div><div class="atm-key">2</div><div class="atm-key">3</div>
+                  <div class="atm-key">4</div><div class="atm-key">5</div><div class="atm-key">6</div>
+                  <div class="atm-key">7</div><div class="atm-key">8</div><div class="atm-key">9</div>
+                  <div class="atm-key">*</div><div class="atm-key">0</div><div class="atm-key">#</div>
+                </div>
+                <div class="atm-info">
+                  <strong>ATM Simulator</strong><br />
+                  Cash Withdrawal
+                  <div class="atm-btn-mock">Save</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">ATM Simulator</h3>
+            <p class="project-tech">C / File Handling / Terminal UI</p>
+            <p class="project-desc">
+              A secure application with account authentication, PIN verification, transaction logging, and cash withdrawal simulation.
+            </p>
+            <a href="#" class="project-link">View Code &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Project 2: Battleship 2D -->
+        <article class="project-card">
+          <div class="project-preview preview-battleship">
+            <div class="mockup-grid-window">
+              <div class="battle-board">
+                <div class="battle-cell"></div><div class="battle-cell ship"></div><div class="battle-cell ship"></div><div class="battle-cell"></div><div class="battle-cell"></div><div class="battle-cell"></div>
+                <div class="battle-cell"></div><div class="battle-cell"></div><div class="battle-cell"></div><div class="battle-cell hit"></div><div class="battle-cell"></div><div class="battle-cell"></div>
+                <div class="battle-cell ship"></div><div class="battle-cell"></div><div class="battle-cell"></div><div class="battle-cell"></div><div class="battle-cell ship"></div><div class="battle-cell ship"></div>
+                <div class="battle-cell ship"></div><div class="battle-cell"></div><div class="battle-cell hit"></div><div class="battle-cell"></div><div class="battle-cell"></div><div class="battle-cell"></div>
+                <div class="battle-cell"></div><div class="battle-cell"></div><div class="battle-cell"></div><div class="battle-cell"></div><div class="battle-cell"></div><div class="battle-cell"></div>
+              </div>
+              <div class="battle-sidebar">
+                <div>
+                  <strong>Target Grid</strong><br />
+                  Hits: 2<br />
+                  Ships: 3
+                </div>
+                <div style="background:#10b981;color:#fff;text-align:center;padding:2px;border-radius:2px;font-weight:600;">Active</div>
+              </div>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Battleship 2D</h3>
+            <p class="project-tech">C / 2D Arrays / Coordinate Logic</p>
+            <p class="project-desc">
+              An interactive grid-based naval strategy game featuring coordinate targeting, hit detection, and real-time score tracking.
+            </p>
+            <a href="#" class="project-link">View Code &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Project 3: AcuDose Clinical System -->
+        <article class="project-card">
+          <div class="project-preview preview-acudose">
+            <div class="mockup-dashboard">
+              <div class="dash-sidebar">
+                <div class="dash-nav-item active"></div>
+                <div class="dash-nav-item"></div>
+                <div class="dash-nav-item"></div>
+                <div class="dash-nav-item"></div>
+              </div>
+              <div class="dash-main">
+                <div class="dash-header">AcuDose Clinical System</div>
+                <div class="dash-cards">
+                  <div class="dash-panel">
+                    <div>
+                      <div class="dash-line" style="width:70%"></div>
+                      <div class="dash-line" style="width:90%"></div>
+                      <div class="dash-line" style="width:55%"></div>
+                    </div>
+                    <div class="dash-btn"></div>
+                  </div>
+                  <div class="dash-panel">
+                    <div>
+                      <div class="dash-line" style="width:80%"></div>
+                      <div class="dash-line" style="width:60%"></div>
+                      <div class="dash-line" style="width:85%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">AcuDose Clinical System</h3>
+            <p class="project-tech">C / Structures / Clinical Management</p>
+            <p class="project-desc">
+              A clinical dosage calculation tool and patient record management system designed to reduce pharmaceutical errors and track prescription logs.
+            </p>
+            <a href="#" class="project-link">View Code &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="footer">
+    <p class="footer-text">&copy; 2026 Neil Thakkar | Symbiosis Institute of Technology, Nagpur &mdash; B.Tech CSE</p>
+    <div class="social-links">
+      <!-- GitHub Icon -->
+      <a href="https://github.com/" target="_blank" aria-label="GitHub">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+      </a>
+      <!-- LinkedIn Icon -->
+      <a href="https://linkedin.com/" target="_blank" aria-label="LinkedIn">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+        </svg>
+      </a>
+      <!-- Email Icon -->
+      <a href="mailto:neil.thakkar@example.com" aria-label="Email">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>
