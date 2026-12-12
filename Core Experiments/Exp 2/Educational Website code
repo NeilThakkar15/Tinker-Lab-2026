@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIT Nagpur - B.Tech CSE Lab 3</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+      color: #1f2937;
+      background-color: #ffffff;
+    }
+
+    /* Top lab header bar */
+    .top-bar {
+      background-color: #0f294a;
+      color: #ffffff;
+      text-align: center;
+      padding: 6px 14px;
+      font-size: 11px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Main navigation header */
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 12px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+      color: #b91c1c;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 12px;
+      color: #4b5563;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1f2937;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #b91c1c;
+    }
+
+    /* Hero section */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      overflow: hidden;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.62);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      color: #ffffff;
+    }
+
+    .hero-banner-box {
+      background-color: rgba(15, 23, 42, 0.52);
+      padding: 16px 32px;
+      border-radius: 6px;
+    }
+
+    .hero-banner-box h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero-banner-box p {
+      font-size: 14px;
+      color: #f3f4f6;
+      margin: 0;
+    }
+
+    /* Page content container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 26px 24px 32px;
+    }
+
+    section {
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #374151;
+      margin-bottom: 10px;
+    }
+
+    a.inline-link {
+      color: #2563eb;
+      text-decoration: underline;
+    }
+
+    a.inline-link:hover {
+      color: #1d4ed8;
+    }
+
+    /* Honours tracks cards */
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .tracks-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      header {
+        padding: 12px 20px;
+      }
+      .tracks-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-banner-box h1 {
+        font-size: 22px;
+      }
+    }
+
+    .track-card {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-top: 3px solid #2563eb;
+      border-radius: 6px;
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .track-card.aiml {
+      border-top-color: #2563eb;
+      background-color: #f8faff;
+    }
+
+    .track-card.cyber {
+      border-top-color: #dc2626;
+      background-color: #fffafa;
+    }
+
+    .track-card.aiot {
+      border-top-color: #16a34a;
+      background-color: #f7fcf9;
+    }
+
+    .track-card.ds {
+      border-top-color: #7c3aed;
+      background-color: #faf8ff;
+    }
+
+    .track-card.cloud {
+      border-top-color: #ca8a04;
+      background-color: #fffdf5;
+    }
+
+    .track-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .track-card.aiml .track-title { color: #1d4ed8; }
+    .track-card.cyber .track-title { color: #b91c1c; }
+    .track-card.aiot .track-title { color: #15803d; }
+    .track-card.ds .track-title { color: #6d28d9; }
+    .track-card.cloud .track-title { color: #a16207; }
+
+    .track-card p {
+      font-size: 12.5px;
+      color: #4b5563;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #0f294a;
+      color: #e5e7eb;
+      text-align: center;
+      padding: 16px 20px;
+      font-size: 12px;
+    }
+
+    footer p {
+      color: #e5e7eb;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .footer-links {
+      margin-top: 6px;
+    }
+
+    .footer-links a {
+      color: #93c5fd;
+      text-decoration: none;
+      margin: 0 6px;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    SYMBIOSIS INSTITUTE OF TECHNOLOGY, NAGPUR &mdash; B.TECH SEMESTER I &mdash; WEB DEVELOPMENT LAB &mdash; EXPERIMENT 3 &mdash; SUBMITTED BY: ARYAN SHARMA (PRN: 24020421008)
+  </div>
+
+  <header>
+    <a href="#home" class="brand">
+      <img src="sit-nagpur-logo.png" alt="SIT Nagpur Logo" />
+      <span>
+        <span class="brand-name">SIT NAGPUR</span>
+        <span class="brand-sub">Symbiosis Institute of Technology, Nagpur</span>
+      </span>
+    </a>
+
+    <nav aria-label="Primary Navigation">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#honours">Honours Tracks</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="home">
+    <div class="hero">
+      <img src="image_628dd4.jpg" alt="Symbiosis Institute of Technology Nagpur Campus Building" />
+      <div class="hero-overlay">
+        <div class="hero-banner-box">
+          <h1>Welcome to Symbiosis Institute of Technology (SIT), Nagpur</h1>
+          <p>A Constituent of Symbiosis International (Deemed University) &mdash; Wathoda Campus, Nagpur</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <section id="about">
+        <h2>About SIT Nagpur</h2>
+        <p>
+          Symbiosis Institute of Technology (SIT), Nagpur was established to provide quality engineering education under
+          <a class="inline-link" href="https://www.siu.edu.in/" target="_blank" rel="noopener noreferrer">Symbiosis International (Deemed University)</a>.
+          Our campus at Wathoda, Nagpur offers modern labs, academic infrastructure, and B.Tech programmes focused on building strong technical skills.
+        </p>
+        <p>
+          <a class="inline-link" href="https://sitnagpur.edu.in/" target="_blank" rel="noopener noreferrer">Visit SIT Nagpur Official Portal</a>
+        </p>
+      </section>
+
+      <section id="honours">
+        <h2>B.Tech Computer Science &amp; Engineering (Honours Tracks)</h2>
+        <div class="tracks-grid">
+          <div class="track-card aiml">
+            <div class="track-title">Artificial Intelligence &amp; Machine Learning</div>
+            <p>Deep learning, neural networks, and intelligent system design.</p>
+          </div>
+
+          <div class="track-card cyber">
+            <div class="track-title">Cyber Security</div>
+            <p>Network security, cryptography, and digital forensics.</p>
+          </div>
+
+          <div class="track-card aiot">
+            <div class="track-title">AIoT (Artificial Intelligence of Things)</div>
+            <p>IoT devices, smart sensors, and intelligent embedded systems.</p>
+          </div>
+
+          <div class="track-card ds">
+            <div class="track-title">Data Science &amp; Analytics</div>
+            <p>Big data computing, statistical modeling, and data visualization.</p>
+          </div>
+
+          <div class="track-card cloud">
+            <div class="track-title">Cloud Computing</div>
+            <p>Cloud architecture, cloud services, distributed computing, and DevOps.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="admissions">
+        <h2>Admissions</h2>
+        <p>
+          Admissions to B.Tech programmes are offered through entrance examinations and merit pathways as per university guidelines.
+        </p>
+      </section>
+
+      <section id="location">
+        <h2>Campus Location &amp; Address</h2>
+        <p>
+          Symbiosis Institute of Technology (SIT), Wathoda, Nagpur, Maharashtra &ndash; 440008
+        </p>
+        <p id="contact">
+          Email: <a class="inline-link" href="mailto:info@sitnagpur.edu.in">info@sitnagpur.edu.in</a> | Phone: +91 712 6192200
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; Symbiosis Institute of Technology, Nagpur | B.Tech CSE Web Lab Experiment 3</p>
+    <p>Created for Semester 1 Lab Submission</p>
+    <div class="footer-links">
+      <a href="#home">Home</a> |
+      <a href="#about">About</a> |
+      <a href="#honours">Honours</a> |
+      <a href="#admissions">Admissions</a> |
+      <a href="#location">Location</a>
+    </div>
+  </footer>
+
+</body>
+</html>
